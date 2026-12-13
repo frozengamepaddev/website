@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Frozen Gamepad Studios — Glacial Design Tokens
+   Derived directly from LogoMain.png (#04041F abyssal indigo + #E4F1FF frost)
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --fg-bg-void: #04041f;
+  --fg-bg-deep: #07072b;
+  --fg-bg-surface: rgba(13, 18, 56, 0.62);
+  --fg-bg-surface-elevated: rgba(18, 26, 74, 0.78);
+
+  /* Ink / Typography */
+  --fg-ink-primary: #e4f1ff;
+  --fg-ink-secondary: #9bb8db;
+  --fg-ink-muted: #5d7aa3;
+
+  /* Frost & Freeze-Line Accents */
+  --fg-frost-bright: #e6f4ff;
+  --fg-frost-cyan: #7cc4fa;
+  --fg-frost-steel: #38557a;
+  --fg-border-subtle: rgba(124, 196, 250, 0.14);
+  --fg-border-strong: rgba(228, 241, 255, 0.34);
+
+  /* Semantic Status */
+  --fg-status-released: #5eead4;
+  --fg-status-dev: #7cc4fa;
+  --fg-status-lab: #a5b4fc;
+
+  /* Typography Families */
+  --fg-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --fg-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --fg-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--fg-bg-void);
+    color: var(--fg-ink-primary);
+    font-family: var(--fg-font-sans);
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--fg-font-display);
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--fg-font-mono);
+  }
+}
+
+/* Signature Freeze-Line Horizon Glow */
+.fg-freeze-glow {
+  box-shadow:
+    0 0 12px rgba(124, 196, 250, 0.55),
+    0 0 28px rgba(124, 196, 250, 0.2);
+}
+
+/* Subtle glacial grid backdrop */
+.fg-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(124, 196, 250, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 196, 250, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Frost glass surface */
+.fg-glass {
+  background: var(--fg-bg-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--fg-border-subtle);
+}
+
+@keyframes fg-pulse-slow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.fg-animate-pulse-slow {
+  animation: fg-pulse-slow 3.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-animate-pulse-slow {
+    animation: none;
+  }
+}
