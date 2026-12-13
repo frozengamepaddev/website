@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowUpRight, CheckCircle2, FileArchive, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Mail, Newspaper, Send } from 'lucide-react';
 import type { StudioProfile } from '@/domain/studio/types';
 import {
   validateContactPayload,
@@ -11,7 +11,6 @@ import type {
   ContactReceipt,
   IContactTransport,
 } from '@/domain/contact/contactService';
-import { Badge } from '@/design-system/Badge';
 import { Button } from '@/design-system/Button';
 import { SectionShell } from '@/design-system/SectionShell';
 import { Surface } from '@/design-system/Surface';
@@ -37,8 +36,8 @@ const INITIAL_FORM: ContactPayload = {
 const TOPIC_OPTIONS: readonly { readonly value: InquiryTopic; readonly label: string }[] = [
   { value: 'general', label: 'General Inquiry' },
   { value: 'press', label: 'Press & Media' },
-  { value: 'publishing', label: 'Publishing / Partnership' },
-  { value: 'feedback', label: 'Player Feedback / Bug Report' },
+  { value: 'publishing', label: 'Publishing & Partnerships' },
+  { value: 'feedback', label: 'Player Feedback' },
 ];
 
 export function ContactSection({ profile, transport }: ContactSectionProps) {
@@ -79,7 +78,7 @@ export function ContactSection({ profile, transport }: ContactSectionProps) {
       }
       setSubmission({
         kind: 'failed',
-        message: 'Could not send message right now. Please try again shortly.',
+        message: 'Could not send your message right now. Please try again shortly.',
       });
     }
   };
@@ -87,45 +86,33 @@ export function ContactSection({ profile, transport }: ContactSectionProps) {
   return (
     <SectionShell
       id="contact"
-      eyebrow="Connect // Press & Inquiries"
-      title="Get in Touch"
-      subtitle="Questions about Unparallel 2D, Gravity Board 2D, press coverage, or collaboration? Drop a note below. Dummy placeholders are currently wired for easy swap-in."
+      surface="subtle"
+      eyebrow="Contact"
+      title="Say Hello"
+      subtitle="Reach out about our games, press coverage, or collaborations—we read every note."
     >
       <div className="grid gap-8 lg:grid-cols-12">
-        {/* Left: Direct Channels & Socials */}
+        {/* Direct Channels */}
         <div className="space-y-5 lg:col-span-5">
           <Surface className="p-6">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7CC4FA]">
-                Direct Channels
-              </span>
-              <Badge tone="placeholder">Placeholders</Badge>
-            </div>
-
-            <div className="mt-5 space-y-4">
+            <h3 className="text-sm font-semibold text-[#0B0E2C]">Direct Email</h3>
+            <div className="mt-4 space-y-4">
               <div className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 text-[#7CC4FA]" />
+                <Mail className="mt-0.5 h-4 w-4 text-[#1D4ED8]" />
                 <div>
-                  <p className="text-xs font-mono uppercase text-[#5D7AA3]">
-                    Studio Email
-                  </p>
-                  <p className="text-sm font-medium text-[#E4F1FF]">
+                  <p className="text-xs font-medium text-[#7682A4]">General</p>
+                  <p className="text-sm font-medium text-[#0B0E2C]">
                     {profile.emailPlaceholder}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <FileArchive className="mt-0.5 h-4 w-4 text-[#7CC4FA]" />
+                <Newspaper className="mt-0.5 h-4 w-4 text-[#1D4ED8]" />
                 <div>
-                  <p className="text-xs font-mono uppercase text-[#5D7AA3]">
-                    Press &amp; Media Kit
-                  </p>
-                  <p className="text-sm font-medium text-[#E4F1FF]">
+                  <p className="text-xs font-medium text-[#7682A4]">Press &amp; Media</p>
+                  <p className="text-sm font-medium text-[#0B0E2C]">
                     {profile.pressEmailPlaceholder}
-                  </p>
-                  <p className="mt-1 text-xs text-[#9BB8DB]">
-                    Logos, key art, and fact sheets bundle slot ready to link.
                   </p>
                 </div>
               </div>
@@ -133,27 +120,23 @@ export function ContactSection({ profile, transport }: ContactSectionProps) {
           </Surface>
 
           <Surface className="p-6">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7CC4FA]">
-              Community &amp; Links
-            </span>
-            <ul className="mt-4 divide-y divide-[#7CC4FA]/12">
+            <h3 className="text-sm font-semibold text-[#0B0E2C]">Find Us Online</h3>
+            <ul className="mt-4 divide-y divide-[#EEF2F8]">
               {profile.socials.map((social) => (
                 <li key={social.id} className="py-3 first:pt-0 last:pb-0">
                   <a
                     href={social.url}
                     target={social.isPlaceholder ? undefined : '_blank'}
                     rel={social.isPlaceholder ? undefined : 'noopener noreferrer'}
-                    className="group flex items-center justify-between gap-3 text-sm transition hover:text-[#E4F1FF]"
+                    className="group flex items-center justify-between gap-3 text-sm transition"
                   >
                     <div>
-                      <p className="font-medium text-[#E4F1FF] group-hover:text-[#7CC4FA]">
+                      <p className="font-medium text-[#0B0E2C] group-hover:text-[#1D4ED8]">
                         {social.label}
                       </p>
-                      <p className="font-mono text-xs text-[#5D7AA3]">
-                        {social.handle}
-                      </p>
+                      <p className="text-xs text-[#7682A4]">{social.handle}</p>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-[#5D7AA3] transition group-hover:text-[#E4F1FF]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#7682A4] transition group-hover:text-[#0B0E2C]" />
                   </a>
                 </li>
               ))}
@@ -161,31 +144,26 @@ export function ContactSection({ profile, transport }: ContactSectionProps) {
           </Surface>
         </div>
 
-        {/* Right: Contact Form */}
+        {/* Contact Form */}
         <Surface className="p-6 sm:p-8 lg:col-span-7">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="text-lg font-bold text-[#E4F1FF]">Send a Message</h3>
-              <p className="mt-1 text-xs text-[#9BB8DB]">
-                Backed by a swappable <code className="text-[#7CC4FA]">IContactTransport</code> interface.
-              </p>
-            </div>
-            <Badge tone="placeholder">Preview Transport</Badge>
-          </div>
+          <h3 className="text-lg font-bold text-[#0B0E2C]">Send a Message</h3>
+          <p className="mt-1 text-sm text-[#4A5578]">
+            Fill out the form below and we will get back to you soon.
+          </p>
 
           {submission.kind === 'succeeded' ? (
             <div
               role="status"
-              className="rounded-xl border border-teal-300/35 bg-teal-400/10 p-5"
+              className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-5"
             >
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-300" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                 <div>
-                  <p className="font-semibold text-[#E4F1FF]">
-                    Message Validated ({submission.receipt.referenceId})
+                  <p className="font-semibold text-[#0B0E2C]">
+                    Thanks for reaching out!
                   </p>
-                  <p className="mt-1.5 text-sm text-[#C9E8FF]">
-                    {submission.receipt.notice}
+                  <p className="mt-1 text-sm text-[#4A5578]">
+                    Your message was received (Reference {submission.receipt.referenceId}).
                   </p>
                   <Button
                     variant="secondary"
@@ -193,18 +171,18 @@ export function ContactSection({ profile, transport }: ContactSectionProps) {
                     className="mt-4"
                     onClick={() => setSubmission({ kind: 'idle' })}
                   >
-                    Send Another Note
+                    Send Another Message
                   </Button>
                 </div>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+            <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block font-mono text-xs uppercase tracking-wider text-[#9BB8DB]"
+                    className="block text-xs font-semibold text-[#0B0E2C]"
                   >
                     Name
                   </label>
@@ -216,18 +194,18 @@ export function ContactSection({ profile, transport }: ContactSectionProps) {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     aria-invalid={Boolean(errors.name)}
-                    placeholder="Alex Mercer"
-                    className="mt-1.5 w-full rounded-lg border border-[#7CC4FA]/25 bg-[#050625] px-3.5 py-2.5 text-sm text-[#E4F1FF] placeholder:text-[#5D7AA3] focus:border-[#7CC4FA] focus:outline-none focus:ring-2 focus:ring-[#7CC4FA]/30"
+                    placeholder="Your name"
+                    className="mt-1.5 w-full rounded-xl border border-[#D5DCEB] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0B0E2C] placeholder:text-[#94A3B8] focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
                   />
                   {errors.name ? (
-                    <p className="mt-1.5 text-xs text-rose-300">{errors.name}</p>
+                    <p className="mt-1.5 text-xs text-rose-600">{errors.name}</p>
                   ) : null}
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block font-mono text-xs uppercase tracking-wider text-[#9BB8DB]"
+                    className="block text-xs font-semibold text-[#0B0E2C]"
                   >
                     Email
                   </label>
@@ -239,11 +217,11 @@ export function ContactSection({ profile, transport }: ContactSectionProps) {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     aria-invalid={Boolean(errors.email)}
-                    placeholder="alex@studio.com"
-                    className="mt-1.5 w-full rounded-lg border border-[#7CC4FA]/25 bg-[#050625] px-3.5 py-2.5 text-sm text-[#E4F1FF] placeholder:text-[#5D7AA3] focus:border-[#7CC4FA] focus:outline-none focus:ring-2 focus:ring-[#7CC4FA]/30"
+                    placeholder="you@example.com"
+                    className="mt-1.5 w-full rounded-xl border border-[#D5DCEB] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0B0E2C] placeholder:text-[#94A3B8] focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
                   />
                   {errors.email ? (
-                    <p className="mt-1.5 text-xs text-rose-300">{errors.email}</p>
+                    <p className="mt-1.5 text-xs text-rose-600">{errors.email}</p>
                   ) : null}
                 </div>
               </div>
@@ -251,7 +229,7 @@ export function ContactSection({ profile, transport }: ContactSectionProps) {
               <div>
                 <label
                   htmlFor="contact-topic"
-                  className="block font-mono text-xs uppercase tracking-wider text-[#9BB8DB]"
+                  className="block text-xs font-semibold text-[#0B0E2C]"
                 >
                   Topic
                 </label>
@@ -262,7 +240,7 @@ export function ContactSection({ profile, transport }: ContactSectionProps) {
                   onChange={(e) =>
                     setForm({ ...form, topic: e.target.value as InquiryTopic })
                   }
-                  className="mt-1.5 w-full rounded-lg border border-[#7CC4FA]/25 bg-[#050625] px-3.5 py-2.5 text-sm text-[#E4F1FF] focus:border-[#7CC4FA] focus:outline-none focus:ring-2 focus:ring-[#7CC4FA]/30"
+                  className="mt-1.5 w-full rounded-xl border border-[#D5DCEB] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0B0E2C] focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
                 >
                   {TOPIC_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -275,7 +253,7 @@ export function ContactSection({ profile, transport }: ContactSectionProps) {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block font-mono text-xs uppercase tracking-wider text-[#9BB8DB]"
+                  className="block text-xs font-semibold text-[#0B0E2C]"
                 >
                   Message
                 </label>
@@ -286,16 +264,16 @@ export function ContactSection({ profile, transport }: ContactSectionProps) {
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   aria-invalid={Boolean(errors.message)}
-                  placeholder="Tell us what you're reaching out about..."
-                  className="mt-1.5 w-full resize-y rounded-lg border border-[#7CC4FA]/25 bg-[#050625] px-3.5 py-2.5 text-sm text-[#E4F1FF] placeholder:text-[#5D7AA3] focus:border-[#7CC4FA] focus:outline-none focus:ring-2 focus:ring-[#7CC4FA]/30"
+                  placeholder="How can we help?"
+                  className="mt-1.5 w-full resize-y rounded-xl border border-[#D5DCEB] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#0B0E2C] placeholder:text-[#94A3B8] focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
                 />
                 {errors.message ? (
-                  <p className="mt-1.5 text-xs text-rose-300">{errors.message}</p>
+                  <p className="mt-1.5 text-xs text-rose-600">{errors.message}</p>
                 ) : null}
               </div>
 
               {submission.kind === 'failed' ? (
-                <p role="alert" className="text-xs text-rose-300">
+                <p role="alert" className="text-xs text-rose-600">
                   {submission.message}
                 </p>
               ) : null}
@@ -308,9 +286,7 @@ export function ContactSection({ profile, transport }: ContactSectionProps) {
                   disabled={submission.kind === 'submitting'}
                 >
                   <Send className="h-4 w-4" />
-                  {submission.kind === 'submitting'
-                    ? 'Dispatching...'
-                    : 'Send Message'}
+                  {submission.kind === 'submitting' ? 'Sending...' : 'Send Message'}
                 </Button>
               </div>
             </form>

@@ -2,35 +2,35 @@ import type { EngineeringPillar } from '@/domain/studio/types';
 
 export const ARCHITECTURE_PILLARS: readonly EngineeringPillar[] = [
   {
-    id: 'state-lld',
+    id: 'responsive-feel',
     index: '01',
-    title: 'Clean LLD & State Machines',
+    title: 'Controls First',
     summary:
-      'Every player controller, enemy brain, and game flow is decomposed into single-responsibility components, explicit state machines, and thin interfaces—eliminating tangled monoliths.',
-    patterns: ['State Pattern', 'Component Composition', 'Dependency Inversion'],
+      'Every project begins by tuning movement, timing, and feedback until a single jump, slide, or turn feels effortless and predictable.',
+    patterns: ['Tight Input', 'Hit-Stop & Flash', 'Diegetic Cues'],
   },
   {
-    id: 'data-driven',
+    id: 'readable-visuals',
     index: '02',
-    title: 'Data-Driven Design',
+    title: 'Clarity Over Clutter',
     summary:
-      'From obstacle spawn waves in Unparallel 2D to Crests and enemy archetypes in Project DD, behavior scales through ScriptableObject flyweights and custom Editor tooling.',
-    patterns: ['Flyweight SOs', 'Event Bus / Observer', 'Custom Editor Drawers'],
+      'Strong silhouettes, calm palettes, and clean framing let players read hazards and puzzle states at a glance without visual noise.',
+    patterns: ['Minimalist Art', 'Clean Silhouettes', 'Smart Framing'],
   },
   {
-    id: 'algorithmic-craft',
+    id: 'fair-systems',
     index: '03',
-    title: 'Algorithmic Depth',
+    title: 'Fair, Solvable Design',
     summary:
-      'Games deserve real computer science under the hood: BFS state-space solvers for guaranteed-solvable hints, zero-GC object pools, and <1ms in-place room resets.',
-    patterns: ['BFS State Solver', 'Object Pooling', 'IResettable Rooms'],
+      'Whether it is a live puzzle solver guaranteeing optimal hints in Gravity Board 2D or fair obstacle pacing in Unparallel 2D, players can trust the rules.',
+    patterns: ['BFS Puzzle Solver', 'Paced Difficulty', 'Instant Resets'],
   },
   {
-    id: 'minimalist-juice',
+    id: 'clean-craft',
     index: '04',
-    title: 'Minimalist Silhouettes & Juice',
+    title: 'Built to Last',
     summary:
-      'Bold geometric readability paired with tactile micro-feedback—hit-stop freeze frames, hit-flash, squash-and-stretch, diegetic UI, and responsive camera framing.',
-    patterns: ['Hit-Stop & Flash', 'Diegetic Feedback', 'Cinemachine Framing'],
+      'Under the hood, we keep our Unity codebases modular and data-driven so we can iterate quickly, ship reliably, and polish without fighting spaghetti code.',
+    patterns: ['State Machines', 'Data-Driven Assets', 'Object Pooling'],
   },
 ] as const;

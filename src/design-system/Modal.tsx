@@ -53,21 +53,21 @@ export function Modal({ isOpen, onClose, title, subtitle, children }: ModalProps
       aria-labelledby="fg-modal-title"
     >
       <div
-        className="fixed inset-0 bg-[#020214]/82 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-[#0B0E2C]/45 backdrop-blur-sm transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#7CC4FA]/30 bg-[#080A2B] shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
-        <header className="flex items-start justify-between gap-4 border-b border-[#7CC4FA]/15 px-6 py-5">
+      <div className="relative z-10 flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E4E9F2] bg-white shadow-[0_24px_64px_-12px_rgba(11,14,44,0.28)]">
+        <header className="flex items-start justify-between gap-4 border-b border-[#E4E9F2] px-6 py-5">
           <div>
             <h3
               id="fg-modal-title"
-              className="text-xl font-bold text-[#E4F1FF] sm:text-2xl"
+              className="text-xl font-bold text-[#0B0E2C] sm:text-2xl"
             >
               {title}
             </h3>
             {subtitle ? (
-              <p className="mt-1 font-mono text-xs text-[#7CC4FA]">{subtitle}</p>
+              <p className="mt-1 text-sm text-[#4A5578]">{subtitle}</p>
             ) : null}
           </div>
           <button
@@ -75,7 +75,7 @@ export function Modal({ isOpen, onClose, title, subtitle, children }: ModalProps
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg border border-[#7CC4FA]/20 p-2 text-[#9BB8DB] transition hover:border-[#E4F1FF]/40 hover:bg-[#7CC4FA]/10 hover:text-[#E4F1FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7CC4FA] cursor-pointer"
+            className="rounded-full border border-[#E4E9F2] p-2 text-[#4A5578] transition hover:bg-[#F2F5FA] hover:text-[#0B0E2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>

@@ -10,10 +10,10 @@ interface GamesSectionProps {
 }
 
 const FILTER_OPTIONS: readonly { readonly id: GameFilter; readonly label: string }[] = [
-  { id: 'all', label: 'All Works' },
+  { id: 'all', label: 'All' },
   { id: 'released', label: 'Released' },
   { id: 'in-development', label: 'In Dev' },
-  { id: 'prototype', label: 'Lab & Jams' },
+  { id: 'prototype', label: 'Prototypes' },
 ];
 
 export function GamesSection({ games }: GamesSectionProps) {
@@ -29,14 +29,14 @@ export function GamesSection({ games }: GamesSectionProps) {
   return (
     <SectionShell
       id="games"
-      eyebrow="Catalog // Shipped & Active"
-      title="Games & Prototypes"
-      subtitle="Two shipped mobile titles—Unparallel 2D and Gravity Board 2D—alongside our flagship Unity 6 Metroidvania and the R&D lab builds that shaped our engineering craft."
+      eyebrow="Games"
+      title="Our Catalog"
+      subtitle="Two released mobile titles—Unparallel 2D and Gravity Board 2D—alongside our upcoming Metroidvania and the jam experiments that shaped them."
       action={
         <div
           role="tablist"
           aria-label="Filter games by release status"
-          className="inline-flex flex-wrap gap-1 rounded-xl border border-[#7CC4FA]/20 bg-[#07092B] p-1"
+          className="inline-flex flex-wrap gap-1 rounded-full border border-[#E4E9F2] bg-white p-1 shadow-xs"
         >
           {FILTER_OPTIONS.map((option) => {
             const isSelected = activeFilter === option.id;
@@ -47,18 +47,16 @@ export function GamesSection({ games }: GamesSectionProps) {
                 type="button"
                 aria-selected={isSelected}
                 onClick={() => setActiveFilter(option.id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs transition cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                   isSelected
-                    ? 'bg-[#E4F1FF] text-[#04041F] font-semibold'
-                    : 'text-[#9BB8DB] hover:text-[#E4F1FF]'
+                    ? 'bg-[#0B0E2C] text-white'
+                    : 'text-[#4A5578] hover:text-[#0B0E2C]'
                 }`}
               >
                 <span>{option.label}</span>
                 <span
-                  className={`rounded px-1.5 py-0.2 text-[10px] ${
-                    isSelected
-                      ? 'bg-[#04041F]/15 text-[#04041F]'
-                      : 'bg-[#7CC4FA]/10 text-[#7CC4FA]'
+                  className={`text-[11px] ${
+                    isSelected ? 'text-white/75' : 'text-[#7682A4]'
                   }`}
                 >
                   {counts[option.id]}

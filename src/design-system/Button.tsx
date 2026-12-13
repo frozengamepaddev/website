@@ -23,21 +23,21 @@ type ButtonAsLink = SharedProps &
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7CC4FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#04041F] disabled:pointer-events-none disabled:opacity-50 cursor-pointer';
+  'inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFBFD] disabled:pointer-events-none disabled:opacity-50 cursor-pointer';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#E4F1FF] text-[#04041F] hover:bg-white shadow-[0_0_24px_rgba(124,196,250,0.28)] hover:shadow-[0_0_32px_rgba(228,241,255,0.42)]',
+    'bg-[#0B0E2C] text-white hover:bg-[#191F52] shadow-sm',
   secondary:
-    'border border-[#7CC4FA]/30 bg-[#0D1238]/75 text-[#E4F1FF] hover:border-[#E4F1FF]/60 hover:bg-[#141D52]/85',
+    'border border-[#D5DCEB] bg-white text-[#0B0E2C] hover:border-[#A7B5D1] hover:bg-[#F5F7FC]',
   ghost:
-    'text-[#9BB8DB] hover:bg-[#7CC4FA]/10 hover:text-[#E4F1FF]',
+    'text-[#4A5578] hover:bg-[#EDF1F9] hover:text-[#0B0E2C]',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'px-3.5 py-1.5 text-xs',
+  sm: 'px-4 py-2 text-xs',
   md: 'px-5 py-2.5 text-sm',
-  lg: 'px-6 py-3 text-sm tracking-wide',
+  lg: 'px-6 py-3 text-sm',
 };
 
 export function Button(props: ButtonProps) {

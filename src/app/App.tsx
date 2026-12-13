@@ -16,7 +16,7 @@ import { ErrorBoundary } from './ErrorBoundary';
 
 const NAV_ITEMS: readonly NavItem[] = [
   { id: 'games', label: 'Games' },
-  { id: 'studio', label: 'Craft' },
+  { id: 'studio', label: 'About' },
   { id: 'journey', label: 'Journey' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -39,10 +39,10 @@ export function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-[#04041F] text-[#E4F1FF]">
+      <div className="min-h-screen bg-[#FAFBFD] text-[#0B0E2C]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#E4F1FF] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#04041F]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#0B0E2C] focus:px-4 focus:py-2 focus:text-sm font-medium focus:text-white"
         >
           Skip to main content
         </a>
@@ -51,7 +51,6 @@ export function App() {
           studioName={STUDIO_PROFILE.name}
           items={NAV_ITEMS}
           activeSectionId={activeSectionId}
-          githubUrl={STUDIO_PROFILE.repoUrl}
         />
 
         <main id="main-content">

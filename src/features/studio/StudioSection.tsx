@@ -3,7 +3,6 @@ import type {
   StudioProfile,
   TimelineMilestone,
 } from '@/domain/studio/types';
-import { FreezeLine } from '@/design-system/FreezeLine';
 import { SectionShell } from '@/design-system/SectionShell';
 import { Surface } from '@/design-system/Surface';
 
@@ -20,127 +19,93 @@ export function StudioSection({
 }: StudioSectionProps) {
   return (
     <>
-      {/* About & Engineering Philosophy */}
+      {/* About & Principles */}
       <SectionShell
         id="studio"
-        eyebrow="Studio // Craft & Architecture"
-        title="Built Like Systems. Felt Like Magic."
-        subtitle="We believe crisp game feel and disciplined Low-Level Design are two halves of the same craft."
+        surface="subtle"
+        eyebrow="About"
+        title="Small Studio, Careful Craft"
+        subtitle="How we think about making games—from the first prototype to launch day."
       >
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Studio Narrative */}
-          <Surface className="p-7 lg:col-span-5 flex flex-col justify-between">
+          {/* Studio Story */}
+          <Surface className="flex flex-col justify-between p-7 sm:p-8 lg:col-span-5">
             <div>
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#7CC4FA]">
-                About {profile.name}
-              </span>
-              <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#C9E8FF]">
+              <h3 className="text-lg font-bold text-[#0B0E2C]">
+                {profile.name}
+              </h3>
+              <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#4A5578]">
                 {profile.aboutParagraphs.map((paragraph) => (
                   <p key={paragraph.slice(0, 24)}>{paragraph}</p>
                 ))}
               </div>
             </div>
 
-            <div className="mt-8 border-t border-[#7CC4FA]/15 pt-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#5D7AA3]">
-                Studio Location
-              </p>
-              <p className="mt-1 text-sm font-medium text-[#E4F1FF]">
+            <div className="mt-8 border-t border-[#EEF2F8] pt-5">
+              <p className="text-xs font-medium text-[#7682A4]">Based in</p>
+              <p className="mt-0.5 text-sm font-semibold text-[#0B0E2C]">
                 {profile.locationPlaceholder}
               </p>
             </div>
           </Surface>
 
-          {/* 4 Engineering Pillars */}
+          {/* 4 Studio Principles */}
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             {pillars.map((pillar) => (
-              <Surface key={pillar.id} interactive className="p-6">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[#7CC4FA]">
-                    {pillar.index}
-                  </span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#E4F1FF]/70" />
-                </div>
-                <h3 className="mt-3 text-lg font-bold text-[#E4F1FF]">
+              <Surface key={pillar.id} className="p-6">
+                <span className="text-xs font-semibold text-[#1D4ED8]">
+                  {pillar.index}
+                </span>
+                <h3 className="mt-2 text-lg font-bold text-[#0B0E2C]">
                   {pillar.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#9BB8DB]">
+                <p className="mt-2 text-sm leading-relaxed text-[#4A5578]">
                   {pillar.summary}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {pillar.patterns.map((pattern) => (
-                    <span
-                      key={pattern}
-                      className="rounded-md border border-[#7CC4FA]/15 bg-[#050625] px-2 py-0.5 font-mono text-[10px] text-[#C9E8FF]"
-                    >
-                      {pattern}
-                    </span>
-                  ))}
-                </div>
               </Surface>
             ))}
           </div>
         </div>
       </SectionShell>
 
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <FreezeLine label="DEVLOG TIMELINE" />
-      </div>
-
       {/* Studio Journey Timeline */}
       <SectionShell
         id="journey"
-        eyebrow="Evolution // 2023 — 2026"
-        title="The Game Dev Journey"
-        subtitle="From foundational Unity prototypes and custom Editor drawers to two shipped mobile releases and a Unity 6 Metroidvania."
+        eyebrow="Journey"
+        title="From First Prototypes to Shipped Games"
+        subtitle="A look at how Frozen Gamepad Studios grew between 2023 and 2026."
       >
-        <div className="relative">
-          {/* Vertical rail on desktop */}
-          <div
-            className="pointer-events-none absolute top-4 bottom-4 left-4 hidden w-px bg-gradient-to-b from-[#E4F1FF]/60 via-[#7CC4FA]/30 to-transparent md:block"
-            aria-hidden="true"
-          />
+        <div className="grid gap-6 md:grid-cols-2">
+          {timeline.map((milestone) => (
+            <Surface key={milestone.id} className="p-6 sm:p-7">
+              <div className="flex items-center justify-between gap-3">
+                <span className="rounded-full bg-[#EEF2FA] px-3 py-1 text-xs font-semibold text-[#0B0E2C]">
+                  {milestone.period}
+                </span>
+                <span className="text-xs font-medium text-[#7682A4]">
+                  {milestone.phase}
+                </span>
+              </div>
 
-          <ol className="space-y-6">
-            {timeline.map((milestone) => (
-              <li key={milestone.id} className="relative md:pl-12">
-                <span
-                  className="hidden md:block absolute top-6 left-[11px] h-2.5 w-2.5 rounded-full bg-[#E4F1FF] fg-freeze-glow"
-                  aria-hidden="true"
-                />
-                <Surface className="p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-3">
-                      <span className="rounded-md border border-[#7CC4FA]/30 bg-[#0A1038] px-2.5 py-1 font-mono text-xs font-semibold text-[#E4F1FF]">
-                        {milestone.period}
-                      </span>
-                      <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7CC4FA]">
-                        {milestone.phase}
-                      </span>
-                    </div>
-                  </div>
+              <h3 className="mt-4 text-lg font-bold text-[#0B0E2C]">
+                {milestone.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#4A5578]">
+                {milestone.description}
+              </p>
 
-                  <h3 className="mt-3 text-lg font-bold text-[#E4F1FF]">
-                    {milestone.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#9BB8DB]">
-                    {milestone.description}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {milestone.projects.map((project) => (
-                      <span
-                        key={project}
-                        className="rounded-full border border-[#7CC4FA]/20 bg-[#050625] px-3 py-1 font-mono text-[11px] text-[#C9E8FF]"
-                      >
-                        {project}
-                      </span>
-                    ))}
-                  </div>
-                </Surface>
-              </li>
-            ))}
-          </ol>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {milestone.projects.map((project) => (
+                  <span
+                    key={project}
+                    className="rounded-full bg-[#F3F6FB] px-3 py-1 text-xs font-medium text-[#4A5578]"
+                  >
+                    {project}
+                  </span>
+                ))}
+              </div>
+            </Surface>
+          ))}
         </div>
       </SectionShell>
     </>

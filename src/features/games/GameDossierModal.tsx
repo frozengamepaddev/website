@@ -1,4 +1,4 @@
-import { CheckCircle2, Cpu, ExternalLink, Layers } from 'lucide-react';
+import { CheckCircle2, ExternalLink } from 'lucide-react';
 import type { GameProject } from '@/domain/studio/types';
 import { getStatusLabel } from '@/domain/studio/catalog';
 import { Badge } from '@/design-system/Badge';
@@ -22,8 +22,8 @@ export function GameDossierModal({ game, onClose }: GameDossierModalProps) {
       subtitle={`${game.subtitle} · ${game.genre}`}
     >
       <div className="space-y-7">
-        {/* Status & Metadata Bar */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        {/* Status & Metadata */}
+        <div className="flex flex-wrap items-center gap-2">
           <Badge tone={game.status} withDot>
             {getStatusLabel(game.status)}
           </Badge>
@@ -35,7 +35,7 @@ export function GameDossierModal({ game, onClose }: GameDossierModalProps) {
           ))}
         </div>
 
-        {/* Media Placeholder Gallery */}
+        {/* Media Gallery */}
         <div
           className={`grid gap-4 ${
             game.mediaSlots.length > 1 ? 'sm:grid-cols-2' : 'grid-cols-1'
@@ -44,14 +44,14 @@ export function GameDossierModal({ game, onClose }: GameDossierModalProps) {
           {game.mediaSlots.map((slot) => (
             <figure
               key={slot.id}
-              className="overflow-hidden rounded-xl border border-[#7CC4FA]/20 bg-[#050624]"
+              className="overflow-hidden rounded-xl border border-[#E4E9F2] bg-[#FAFBFD]"
             >
               <GameVisualPlaceholder
                 preset={slot.visualPreset}
-                label={slot.label}
+                label="Screenshot Slot"
                 compact
               />
-              <figcaption className="px-3.5 py-2.5 text-xs text-[#9BB8DB]">
+              <figcaption className="px-3.5 py-2.5 text-xs text-[#4A5578]">
                 {slot.caption}
               </figcaption>
             </figure>
@@ -60,49 +60,47 @@ export function GameDossierModal({ game, onClose }: GameDossierModalProps) {
 
         {/* Overview */}
         <div>
-          <h4 className="font-mono text-xs uppercase tracking-[0.2em] text-[#7CC4FA]">
-            Overview
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#7682A4]">
+            About the Game
           </h4>
-          <p className="mt-2 text-sm leading-relaxed text-[#C9E8FF]">
+          <p className="mt-2 text-sm leading-relaxed text-[#0B0E2C]">
             {game.overview}
           </p>
         </div>
 
-        {/* Core Gameplay Loop */}
+        {/* Gameplay */}
         <div>
-          <h4 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#7CC4FA]">
-            <Layers className="h-3.5 w-3.5" />
-            Core Gameplay Loop
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#7682A4]">
+            What You Do
           </h4>
           <ul className="mt-3 space-y-2">
             {game.coreLoop.map((step) => (
               <li
                 key={step}
-                className="flex items-start gap-2.5 text-sm text-[#9BB8DB]"
+                className="flex items-start gap-2.5 text-sm text-[#4A5578]"
               >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                 <span>{step}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Engineering & LLD Architecture */}
+        {/* Behind the Craft */}
         <div>
-          <h4 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#7CC4FA]">
-            <Cpu className="h-3.5 w-3.5" />
-            Under the Hood — Architecture &amp; LLD
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#7682A4]">
+            Behind the Craft
           </h4>
           <div className="mt-3 space-y-3">
             {game.architectureHighlights.map((note) => (
               <div
                 key={note.pattern}
-                className="rounded-xl border border-[#7CC4FA]/18 bg-[#050625] p-4"
+                className="rounded-xl border border-[#E4E9F2] bg-[#F8FAFD] p-4"
               >
-                <p className="font-mono text-xs font-semibold text-[#E4F1FF]">
+                <p className="text-sm font-semibold text-[#0B0E2C]">
                   {note.pattern}
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#9BB8DB]">
+                <p className="mt-1 text-sm leading-relaxed text-[#4A5578]">
                   {note.detail}
                 </p>
               </div>
@@ -110,15 +108,15 @@ export function GameDossierModal({ game, onClose }: GameDossierModalProps) {
           </div>
         </div>
 
-        {/* Store / External Links */}
+        {/* Store Links */}
         {game.storeLinks.length > 0 ? (
-          <div className="rounded-xl border border-[#7CC4FA]/20 bg-[#0A0E35] p-4">
+          <div className="rounded-xl border border-[#E4E9F2] bg-[#F3F6FB] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7CC4FA]">
-                Distribution &amp; Links
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#4A5578]">
+                Play &amp; Links
               </p>
               {game.storeLinks.some((link) => link.isPlaceholder) ? (
-                <Badge tone="placeholder">Store URLs Pending</Badge>
+                <span className="text-xs text-[#7682A4]">Links arriving soon</span>
               ) : null}
             </div>
             <div className="mt-3 flex flex-wrap gap-2.5">
@@ -129,7 +127,6 @@ export function GameDossierModal({ game, onClose }: GameDossierModalProps) {
                     variant="secondary"
                     size="sm"
                     disabled
-                    title="Placeholder link — swap URL in src/data/gamesRepository.ts"
                   >
                     {link.label}
                     <ExternalLink className="h-3.5 w-3.5" />

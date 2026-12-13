@@ -8,8 +8,8 @@ Official studio website for **Frozen Gamepad Studios**, built with **React 19**,
 src/
 ├── domain/          # Pure TypeScript models, selectors, validation & transport contracts (zero React imports)
 ├── data/            # Frozen studio content repositories (games, timeline, pillars, profile)
-├── design-system/   # Glacial token layer (tokens.css) + accessible UI primitives (Button, Modal, Surface, FreezeLine)
-├── hooks/           # Focused hooks (IntersectionObserver scroll-spy, reduced motion, base-URL asset resolver)
+├── design-system/   # Light editorial token layer (tokens.css) + accessible UI primitives (Button, Modal, Surface)
+├── hooks/           # Focused hooks (IntersectionObserver scroll-spy, base-URL asset resolver)
 ├── features/        # Cohesive feature slices (navigation, hero, games, studio, contact, footer)
 ├── app/             # Composition root (App.tsx) + ErrorBoundary
 └── __tests__/       # Vitest unit tests covering pure domain logic

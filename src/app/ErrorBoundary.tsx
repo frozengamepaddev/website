@@ -30,13 +30,10 @@ export class ErrorBoundary extends Component<
   override render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <main className="flex min-h-screen flex-col items-center justify-center bg-[#04041F] px-6 text-center text-[#E4F1FF]">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#7CC4FA]">
-            System Recovery
-          </p>
-          <h1 className="mt-3 text-2xl font-bold">Something froze unexpectedly.</h1>
-          <p className="mt-2 max-w-md text-sm text-[#9BB8DB]">
-            An unexpected rendering error occurred. Reloading the page usually clears it.
+        <main className="flex min-h-screen flex-col items-center justify-center bg-[#FAFBFD] px-6 text-center text-[#0B0E2C]">
+          <h1 className="text-2xl font-bold">Something went wrong.</h1>
+          <p className="mt-2 max-w-md text-sm text-[#4A5578]">
+            An unexpected error occurred while rendering this page. Reloading usually resolves it.
           </p>
           <Button
             variant="primary"

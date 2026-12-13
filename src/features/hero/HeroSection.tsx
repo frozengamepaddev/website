@@ -1,10 +1,9 @@
-import { ArrowDownRight, Cpu, Gamepad2, Layers, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { StudioProfile } from '@/domain/studio/types';
 import type { CatalogCounts } from '@/domain/studio/catalog';
 import { resolveAssetUrl } from '@/hooks/useAssetUrl';
+import { Badge } from '@/design-system/Badge';
 import { Button } from '@/design-system/Button';
-import { FreezeLine } from '@/design-system/FreezeLine';
-import { CryoFieldCanvas } from './CryoFieldCanvas';
 
 interface HeroSectionProps {
   readonly profile: StudioProfile;
@@ -12,128 +11,98 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ profile, counts }: HeroSectionProps) {
-  const telemetry = [
-    {
-      icon: Gamepad2,
-      value: `${counts.released}`,
-      label: 'Released Titles',
-      detail: 'Unparallel 2D · Gravity Board 2D',
-    },
-    {
-      icon: Sparkles,
-      value: `${counts['in-development']}`,
-      label: 'In Active Production',
-      detail: 'Project DD (Unity 6)',
-    },
-    {
-      icon: Layers,
-      value: `${counts.prototype}+`,
-      label: 'Lab & Jam Builds',
-      detail: 'Kenney Jam · 2D/3D R&D',
-    },
-    {
-      icon: Cpu,
-      value: 'C# · Unity',
-      label: 'Core Stack',
-      detail: 'State Machines & Solvers',
-    },
-  ] as const;
-
   return (
     <section
       id="hero"
-      className="relative overflow-hidden border-b border-[#7CC4FA]/12 pt-16 pb-20 sm:pt-24 sm:pb-28"
+      className="border-b border-[#E4E9F2] bg-[#FAFBFD] pt-14 pb-20 sm:pt-20 sm:pb-28"
     >
-      {/* Atmospheric radial glow & grid */}
-      <div
-        className="pointer-events-none absolute inset-0 fg-grid-bg opacity-65"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute top-0 left-1/2 h-[480px] w-[760px] -translate-x-1/2 rounded-full bg-[#7CC4FA]/10 blur-[130px]"
-        aria-hidden="true"
-      />
-      <CryoFieldCanvas />
-
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left column: Studio thesis */}
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Editorial Intro */}
           <div className="lg:col-span-7">
-            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#7CC4FA]/25 bg-[#0A0F33]/80 px-3.5 py-1.5 font-mono text-xs text-[#C9E8FF]">
-              <span className="h-2 w-2 rounded-full bg-teal-300 fg-animate-pulse-slow" />
-              <span>EST. {profile.foundedYear} · 2 SHIPPED TITLES · UNITY 6 IN DEV</span>
-            </div>
+            <p className="text-sm font-medium text-[#1D4ED8]">
+              Independent Game Studio · Est. {profile.foundedYear}
+            </p>
 
-            <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-[#E4F1FF] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#0B0E2C] sm:text-5xl lg:text-[3.5rem]">
               {profile.tagline}
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#9BB8DB] sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#4A5578] sm:text-lg">
               {profile.subTagline}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Button variant="primary" size="lg" href="#games">
-                Explore Released Games
-                <ArrowDownRight className="h-4 w-4" />
+                Explore Our Games
+                <ArrowRight className="h-4 w-4" />
               </Button>
               <Button variant="secondary" size="lg" href="#studio">
-                Engineering &amp; Journey
+                About the Studio
               </Button>
             </div>
+
+            {/* Quiet factual summary row */}
+            <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-[#E4E9F2] pt-6">
+              <div>
+                <dt className="text-xs font-medium text-[#7682A4]">Released</dt>
+                <dd className="mt-1 font-display text-2xl font-bold text-[#0B0E2C]">
+                  {counts.released}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium text-[#7682A4]">In Progress</dt>
+                <dd className="mt-1 font-display text-2xl font-bold text-[#0B0E2C]">
+                  {counts['in-development']}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium text-[#7682A4]">Prototypes</dt>
+                <dd className="mt-1 font-display text-2xl font-bold text-[#0B0E2C]">
+                  {counts.prototype}+
+                </dd>
+              </div>
+            </dl>
           </div>
 
-          {/* Right column: Studio Emblem Card */}
+          {/* Framed Studio Emblem & Current Slate */}
           <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-sm lg:max-w-none">
-              <div
-                className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#7CC4FA]/20 via-transparent to-[#E4F1FF]/15 blur-2xl"
-                aria-hidden="true"
-              />
-              <div className="relative overflow-hidden rounded-3xl border border-[#7CC4FA]/30 bg-[#04041F] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-[#5D7AA3]">
-                  <span>FGS // EMBLEM</span>
-                  <span>0°C PRECISION</span>
+            <div className="overflow-hidden rounded-3xl border border-[#E4E9F2] bg-white p-3 shadow-[0_20px_50px_-24px_rgba(11,14,44,0.18)]">
+              <div className="flex items-center justify-center rounded-2xl bg-[#04041F] px-8 py-10">
+                <img
+                  src={resolveAssetUrl('LogoMain.png')}
+                  alt="Frozen Gamepad Studios emblem"
+                  className="h-48 w-48 object-contain sm:h-56 sm:w-56"
+                />
+              </div>
+
+              <div className="px-3 pt-4 pb-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#7682A4]">
+                    Current Slate
+                  </span>
+                  <Badge tone="released" withDot>
+                    2 Games Out
+                  </Badge>
                 </div>
 
-                <div className="my-4 flex items-center justify-center rounded-2xl bg-[#04041F] p-4">
-                  <img
-                    src={resolveAssetUrl('LogoMain.png')}
-                    alt="Frozen Gamepad Studios primary emblem"
-                    className="h-56 w-56 object-contain drop-shadow-[0_0_28px_rgba(124,196,250,0.22)] sm:h-64 sm:w-64"
-                  />
-                </div>
-
-                <FreezeLine label="FROZEN GAMEPAD" className="mt-2" />
+                <ul className="mt-3 divide-y divide-[#EEF2F8] text-sm">
+                  <li className="flex items-center justify-between py-2">
+                    <span className="font-medium text-[#0B0E2C]">Unparallel 2D</span>
+                    <span className="text-xs text-[#4A5578]">Arcade · Released</span>
+                  </li>
+                  <li className="flex items-center justify-between py-2">
+                    <span className="font-medium text-[#0B0E2C]">Gravity Board 2D</span>
+                    <span className="text-xs text-[#4A5578]">Puzzle · Released</span>
+                  </li>
+                  <li className="flex items-center justify-between py-2">
+                    <span className="font-medium text-[#0B0E2C]">Project DD</span>
+                    <span className="text-xs text-[#1D4ED8]">Metroidvania · In Dev</span>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Studio Telemetry Strip */}
-        <div className="mt-16 grid grid-cols-2 gap-3.5 lg:grid-cols-4">
-          {telemetry.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.label}
-                className="fg-glass rounded-xl px-4 py-4 transition hover:border-[#7CC4FA]/35"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xl font-semibold text-[#E4F1FF] sm:text-2xl">
-                    {item.value}
-                  </span>
-                  <Icon className="h-4 w-4 text-[#7CC4FA]" aria-hidden="true" />
-                </div>
-                <p className="mt-1.5 text-xs font-medium text-[#C9E8FF]">
-                  {item.label}
-                </p>
-                <p className="mt-0.5 font-mono text-[11px] text-[#5D7AA3]">
-                  {item.detail}
-                </p>
-              </div>
-            );
-          })}
         </div>
       </div>
     </section>
